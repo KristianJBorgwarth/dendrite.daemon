@@ -1,3 +1,5 @@
+using Dendrite.Domain.ValueObjects;
+
 namespace Dendrite.Domain.Services;
 
 public sealed class NoteFile

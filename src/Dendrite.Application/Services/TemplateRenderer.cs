@@ -1,5 +1,6 @@
 using Dendrite.Application.Abstractions;
 using Dendrite.Domain.Services;
+using Dendrite.Domain.ValueObjects;
 
 namespace Dendrite.Application.Services;
 

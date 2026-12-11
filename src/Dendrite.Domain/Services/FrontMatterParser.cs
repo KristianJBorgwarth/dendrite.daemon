@@ -1,3 +1,4 @@
+using Dendrite.Domain.ValueObjects;
 using YamlDotNet.RepresentationModel;
 
 namespace Dendrite.Domain.Services;
