@@ -3,40 +3,27 @@ using Dendrite.Application.Services;
 using Dendrite.Application.Vaults;
 using Mediator;
 
-namespace Dendrite.Application.Features.Vault;
+namespace Dendrite.Application.Features.Vault.Commands.CreateVault;
 
-public sealed class CreateVaultHandler : ICommandHandler<CreateVault, Unit>
+public sealed class CreateVaultHandler(
+    VaultInitializer initializer,
+    IVaultScaffolder scaffolder,
+    VaultRegistry registry,
+    IVaultManifest manifest) : ICommandHandler<CreateVault, Unit>
 {
-    private readonly VaultInitializer _initializer;
-    private readonly IVaultScaffolder _scaffolder;
-    private readonly VaultRegistry _registry;
-    private readonly IVaultManifest _manifest;
-
-    public CreateVaultHandler(
-        VaultInitializer initializer,
-        IVaultScaffolder scaffolder,
-        VaultRegistry registry,
-        IVaultManifest manifest)
+    public ValueTask<Unit> Handle(CreateVault cmd, CancellationToken ct)
     {
-        _initializer = initializer;
-        _scaffolder = scaffolder;
-        _registry = registry;
-        _manifest = manifest;
-    }
-
-    public ValueTask<Unit> Handle(CreateVault command, CancellationToken cancellationToken)
-    {
-        var config = VaultInitializer.ToConfig(command.Config.WithDefaults());
+        var config = VaultInitializer.ToConfig(cmd.Config.WithDefaults());
         VaultRegistry.ValidateName(config.VaultName);
 
-        var alreadyRegistered = _registry.CheckAvailability(config);
-        if (!alreadyRegistered && !_scaffolder.IsEmptyOrMissing(config.VaultPath) && !_scaffolder.LooksLikeVault(config))
+        var alreadyRegistered = registry.CheckAvailability(config);
+        if (!alreadyRegistered && !scaffolder.IsEmptyOrMissing(config.VaultPath) && !scaffolder.LooksLikeVault(config))
             throw new InvalidOperationException(
                 $"'{config.VaultPath}' is not empty and is not a vault — refusing to create one there");
 
-        _scaffolder.Scaffold(config);
-        _manifest.Write(config);
-        _initializer.Initialize(config, activate: true);
+        scaffolder.Scaffold(config);
+        manifest.Write(config);
+        initializer.Initialize(config, activate: true);
         return ValueTask.FromResult(Unit.Value);
     }
 }

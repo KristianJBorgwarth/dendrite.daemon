@@ -1,6 +1,6 @@
 using Mediator;
 
-namespace Dendrite.Application.Features.Vault;
+namespace Dendrite.Application.Features.Vault.Commands.InitializeVault;
 
 public sealed record InitializeVault : ICommand<Unit>
 {

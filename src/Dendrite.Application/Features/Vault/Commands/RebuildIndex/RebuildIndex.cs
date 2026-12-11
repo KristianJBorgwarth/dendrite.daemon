@@ -1,7 +1,7 @@
 using Dendrite.Application.Vaults;
 using Mediator;
 
-namespace Dendrite.Application.Features.Vault;
+namespace Dendrite.Application.Features.Vault.Commands.RebuildIndex;
 
 public sealed record RebuildIndex : ICommand<Unit>, IVaultRequest
 {

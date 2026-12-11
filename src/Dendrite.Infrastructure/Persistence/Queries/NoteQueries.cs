@@ -1,6 +1,6 @@
 using Dapper;
-using Dendrite.Application;
 using Dendrite.Application.Abstractions;
+using Dendrite.Application.Dtos;
 
 namespace Dendrite.Infrastructure.Persistence.Queries;
 

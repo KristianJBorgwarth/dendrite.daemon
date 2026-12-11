@@ -1,20 +1,13 @@
 using Dendrite.Application.Services;
 using Mediator;
 
-namespace Dendrite.Application.Features.Vault;
+namespace Dendrite.Application.Features.Vault.Commands.OpenVault;
 
-public sealed class OpenVaultHandler : ICommandHandler<OpenVault, Unit>
+public sealed class OpenVaultHandler(VaultOpener opener) : ICommandHandler<OpenVault, Unit>
 {
-    private readonly VaultOpener _opener;
-
-    public OpenVaultHandler(VaultOpener opener)
+    public ValueTask<Unit> Handle(OpenVault cmd, CancellationToken ct)
     {
-        _opener = opener;
-    }
-
-    public ValueTask<Unit> Handle(OpenVault command, CancellationToken cancellationToken)
-    {
-        _opener.Open(command.Path, activate: true);
+        opener.Open(cmd.Path, activate: true);
         return ValueTask.FromResult(Unit.Value);
     }
 }

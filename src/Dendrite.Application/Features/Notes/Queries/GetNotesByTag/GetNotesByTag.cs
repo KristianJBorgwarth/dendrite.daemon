@@ -1,7 +1,8 @@
 using Dendrite.Application.Vaults;
+using Dendrite.Application.Dtos;
 using Mediator;
 
-namespace Dendrite.Application.Features.Notes;
+namespace Dendrite.Application.Features.Notes.Queries.GetNotesByTag;
 
 public sealed record GetNotesByTag : IQuery<List<NoteDto>>, IVaultRequest
 {

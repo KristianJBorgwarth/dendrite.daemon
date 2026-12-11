@@ -1,4 +1,4 @@
-namespace Dendrite.Application;
+namespace Dendrite.Application.Dtos;
 
 public sealed record BacklinkDto
 {

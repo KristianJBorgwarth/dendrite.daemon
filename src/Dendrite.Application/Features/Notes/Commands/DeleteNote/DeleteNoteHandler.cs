@@ -2,27 +2,18 @@ using Dendrite.Application.Abstractions;
 using Dendrite.Domain.Models;
 using Mediator;
 
-namespace Dendrite.Application.Features.Notes;
+namespace Dendrite.Application.Features.Notes.Commands.DeleteNote;
 
-public sealed class DeleteNoteHandler : ICommandHandler<DeleteNote, Unit>
+public sealed class DeleteNoteHandler(IUnitOfWork uow, INoteRepository notes) : ICommandHandler<DeleteNote, Unit>
 {
-    private readonly IUnitOfWork _uow;
-    private readonly INoteRepository _notes;
-
-    public DeleteNoteHandler(IUnitOfWork uow, INoteRepository notes)
+    public ValueTask<Unit> Handle(DeleteNote cmd, CancellationToken ct)
     {
-        _uow = uow;
-        _notes = notes;
-    }
+        using var tx = uow.Begin();
 
-    public ValueTask<Unit> Handle(DeleteNote command, CancellationToken cancellationToken)
-    {
-        using var tx = _uow.Begin();
+        var note = notes.GetByPath(cmd.Path)
+                   ?? throw new InvalidOperationException($"note not found: {cmd.Path}");
 
-        var note = _notes.GetByPath(command.Path)
-                   ?? throw new InvalidOperationException($"note not found: {command.Path}");
-
-        _notes.Remove(note);
+        notes.Remove(note);
 
         tx.Commit();
         return ValueTask.FromResult(Unit.Value);

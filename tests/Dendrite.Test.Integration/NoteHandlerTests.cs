@@ -1,8 +1,15 @@
 using AwesomeAssertions;
-using Dendrite.Application.Features.Completion;
-using Dendrite.Application.Features.Diagnostics;
-using Dendrite.Application.Features.Notes;
+using Dendrite.Application.Features.Completion.Queries.CompleteSlug;
+using Dendrite.Application.Features.Completion.Queries.CompleteTag;
+using Dendrite.Application.Features.Diagnostics.Queries.LinkDiagnostics;
+using Dendrite.Application.Features.Notes.Commands.CreateNote;
+using Dendrite.Application.Features.Notes.Commands.DeleteNote;
+using Dendrite.Application.Features.Notes.Commands.SaveNote;
+using Dendrite.Application.Features.Notes.Queries.GetBacklinks;
+using Dendrite.Application.Features.Notes.Queries.GetNotesByCf;
+using Dendrite.Application.Features.Notes.Queries.GotoNote;
 using Dendrite.Application.Features.Vault;
+using Dendrite.Application.Features.Vault.Commands.RebuildIndex;
 
 namespace Dendrite.Test.Integration;
 

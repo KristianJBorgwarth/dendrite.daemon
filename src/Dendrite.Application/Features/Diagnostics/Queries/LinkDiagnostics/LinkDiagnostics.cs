@@ -1,7 +1,8 @@
 using Dendrite.Application.Vaults;
+using Dendrite.Application.Dtos;
 using Mediator;
 
-namespace Dendrite.Application.Features.Diagnostics;
+namespace Dendrite.Application.Features.Diagnostics.Queries.LinkDiagnostics;
 
 public sealed record LinkDiagnostics : IQuery<List<LinkDiagnosticDto>>, IVaultPathRequest
 {

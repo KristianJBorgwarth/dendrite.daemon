@@ -1,20 +1,13 @@
 using Dendrite.Application.Services;
 using Mediator;
 
-namespace Dendrite.Application.Features.Vault;
+namespace Dendrite.Application.Features.Vault.Commands.RebuildIndex;
 
-public sealed class RebuildIndexHandler : ICommandHandler<RebuildIndex, Unit>
+public sealed class RebuildIndexHandler(IndexRebuilder rebuilder) : ICommandHandler<RebuildIndex, Unit>
 {
-    private readonly IndexRebuilder _rebuilder;
-
-    public RebuildIndexHandler(IndexRebuilder rebuilder)
+    public ValueTask<Unit> Handle(RebuildIndex cmd, CancellationToken ct)
     {
-        _rebuilder = rebuilder;
-    }
-
-    public ValueTask<Unit> Handle(RebuildIndex command, CancellationToken cancellationToken)
-    {
-        _rebuilder.Rebuild();
+        rebuilder.Rebuild();
         return ValueTask.FromResult(Unit.Value);
     }
 }

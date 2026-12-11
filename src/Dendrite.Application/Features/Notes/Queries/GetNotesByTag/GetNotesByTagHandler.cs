@@ -1,17 +1,11 @@
 using Dendrite.Application.Abstractions;
+using Dendrite.Application.Dtos;
 using Mediator;
 
-namespace Dendrite.Application.Features.Notes;
+namespace Dendrite.Application.Features.Notes.Queries.GetNotesByTag;
 
-public sealed class GetNotesByTagHandler : IQueryHandler<GetNotesByTag, List<NoteDto>>
+public sealed class GetNotesByTagHandler(INoteQueries queries) : IQueryHandler<GetNotesByTag, List<NoteDto>>
 {
-    private readonly INoteQueries _queries;
-
-    public GetNotesByTagHandler(INoteQueries queries)
-    {
-        _queries = queries;
-    }
-
-    public ValueTask<List<NoteDto>> Handle(GetNotesByTag query, CancellationToken cancellationToken) =>
-        ValueTask.FromResult(_queries.GetNotesByTag(query.Tag));
+    public ValueTask<List<NoteDto>> Handle(GetNotesByTag q, CancellationToken ct) =>
+        ValueTask.FromResult(queries.GetNotesByTag(q.Tag));
 }

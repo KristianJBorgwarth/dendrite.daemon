@@ -1,21 +1,14 @@
 using Dendrite.Application.Abstractions;
 using Mediator;
 
-namespace Dendrite.Application.Features.Completion;
+namespace Dendrite.Application.Features.Completion.Queries.CompleteTag;
 
-public sealed class CompleteTagHandler : IQueryHandler<CompleteTag, List<string>>
+public sealed class CompleteTagHandler(INoteQueries queries) : IQueryHandler<CompleteTag, List<string>>
 {
-    private readonly INoteQueries _queries;
-
-    public CompleteTagHandler(INoteQueries queries)
+    public ValueTask<List<string>> Handle(CompleteTag q, CancellationToken ct)
     {
-        _queries = queries;
-    }
-
-    public ValueTask<List<string>> Handle(CompleteTag query, CancellationToken cancellationToken)
-    {
-        var names = _queries.SearchTags(query.Query);
-        Log.Debug($"Got tags for '{query.Query}': {names.Count}");
+        var names = queries.SearchTags(q.Query);
+        Log.Debug($"Got tags for '{q.Query}': {names.Count}");
         return ValueTask.FromResult(names);
     }
 }

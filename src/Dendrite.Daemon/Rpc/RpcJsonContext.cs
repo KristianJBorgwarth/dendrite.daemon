@@ -1,10 +1,23 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Dendrite.Application;
-using Dendrite.Application.Features.Completion;
-using Dendrite.Application.Features.Diagnostics;
-using Dendrite.Application.Features.Notes;
-using Dendrite.Application.Features.Vault;
+using Dendrite.Application.Dtos;
+using Dendrite.Application.Features.Completion.Queries.CompleteSlug;
+using Dendrite.Application.Features.Completion.Queries.CompleteTag;
+using Dendrite.Application.Features.Diagnostics.Queries.LinkDiagnostics;
+using Dendrite.Application.Features.Notes.Commands.CreateNote;
+using Dendrite.Application.Features.Notes.Commands.DeleteNote;
+using Dendrite.Application.Features.Notes.Commands.SaveNote;
+using Dendrite.Application.Features.Notes.Queries.GetBacklinks;
+using Dendrite.Application.Features.Notes.Queries.GetNotesByCf;
+using Dendrite.Application.Features.Notes.Queries.GetNotesByTag;
+using Dendrite.Application.Features.Notes.Queries.GotoNote;
+using Dendrite.Application.Features.Vault.Commands.CreateVault;
+using Dendrite.Application.Features.Vault.Commands.InitializeVault;
+using Dendrite.Application.Features.Vault.Commands.OpenVault;
+using Dendrite.Application.Features.Vault.Commands.RebuildIndex;
+using Dendrite.Application.Features.Vault.Commands.RemoveVault;
+using Dendrite.Application.Features.Vault.Commands.UseVault;
+using Dendrite.Application.Features.Vault.Queries.ListVaults;
 
 namespace Dendrite.Daemon.Rpc;
 

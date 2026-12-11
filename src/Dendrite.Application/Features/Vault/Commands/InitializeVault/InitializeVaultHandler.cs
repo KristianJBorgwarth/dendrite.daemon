@@ -1,22 +1,13 @@
-using Dendrite.Application.Abstractions;
 using Dendrite.Application.Services;
-using Dendrite.Application.Vaults;
 using Mediator;
 
-namespace Dendrite.Application.Features.Vault;
+namespace Dendrite.Application.Features.Vault.Commands.InitializeVault;
 
-public sealed class InitializeVaultHandler : ICommandHandler<InitializeVault, Unit>
+public sealed class InitializeVaultHandler(VaultInitializer initializer) : ICommandHandler<InitializeVault, Unit>
 {
-    private readonly VaultInitializer _initializer;
-
-    public InitializeVaultHandler(VaultInitializer initializer)
+    public ValueTask<Unit> Handle(InitializeVault cmd, CancellationToken ct)
     {
-        _initializer = initializer;
-    }
-
-    public ValueTask<Unit> Handle(InitializeVault command, CancellationToken cancellationToken)
-    {
-        _initializer.Initialize(VaultInitializer.ToConfig(command.Config));
+        initializer.Initialize(VaultInitializer.ToConfig(cmd.Config));
         return ValueTask.FromResult(Unit.Value);
     }
 }

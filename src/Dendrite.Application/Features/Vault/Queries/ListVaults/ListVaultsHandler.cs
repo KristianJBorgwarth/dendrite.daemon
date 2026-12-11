@@ -1,25 +1,19 @@
 using Dendrite.Application.Abstractions;
+using Dendrite.Application.Dtos;
 using Dendrite.Application.Vaults;
 using Mediator;
 
-namespace Dendrite.Application.Features.Vault;
+namespace Dendrite.Application.Features.Vault.Queries.ListVaults;
 
-public sealed class ListVaultsHandler : IQueryHandler<ListVaults, List<VaultInfoDto>>
+public sealed class ListVaultsHandler(
+    VaultRegistry registry,
+    IIndexDatabase indexes) : IQueryHandler<ListVaults, List<VaultInfoDto>>
 {
-    private readonly VaultRegistry _registry;
-    private readonly IIndexDatabase _indexes;
-
-    public ListVaultsHandler(VaultRegistry registry, IIndexDatabase indexes)
+    public ValueTask<List<VaultInfoDto>> Handle(ListVaults q, CancellationToken ct)
     {
-        _registry = registry;
-        _indexes = indexes;
-    }
-
-    public ValueTask<List<VaultInfoDto>> Handle(ListVaults query, CancellationToken cancellationToken)
-    {
-        var vaults = _registry.All
+        var vaults = registry.All
             .OrderBy(v => v.VaultName, StringComparer.Ordinal)
-            .Select(v => new VaultInfoDto(v.VaultName, v.VaultPath, _indexes.CountNotes(v.VaultName), v.VaultName == _registry.Active, !Directory.Exists(v.VaultPath)))
+            .Select(v => new VaultInfoDto(v.VaultName, v.VaultPath, indexes.CountNotes(v.VaultName), v.VaultName == registry.Active, !Directory.Exists(v.VaultPath)))
             .ToList();
 
         return ValueTask.FromResult(vaults);
