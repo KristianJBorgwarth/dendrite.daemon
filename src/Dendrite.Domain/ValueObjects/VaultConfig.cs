@@ -1,6 +1,8 @@
-namespace Dendrite.Domain.Vault;
+using Dendrite.Domain.Abstractions;
 
-public sealed record VaultConfig
+namespace Dendrite.Domain.ValueObjects;
+
+public sealed class VaultConfig : ValueObject
 {
     private static readonly string[] DefaultIgnores = ["index.md", "index", ".templates", ".dendrite"];
 
@@ -32,4 +34,16 @@ public sealed record VaultConfig
 
     public VaultConfig WithPath(string vaultPath) =>
         new(VaultName, vaultPath, TemplatesDir, ExcludeIndexFiles, OverrideDefaultIgnores, DailyNotes);
+
+    protected override IEnumerable<object?> GetEqualityComponents()
+    {
+        yield return VaultName;
+        yield return VaultPath;
+        yield return TemplatesDir;
+        yield return OverrideDefaultIgnores;
+        yield return DailyNotes;
+        yield return ExcludeIndexFiles.Count;
+        foreach (var exclude in ExcludeIndexFiles)
+            yield return exclude;
+    }
 }

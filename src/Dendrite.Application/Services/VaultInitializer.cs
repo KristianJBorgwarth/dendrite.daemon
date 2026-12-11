@@ -1,7 +1,7 @@
 using Dendrite.Application.Abstractions;
 using Dendrite.Application.Features.Vault;
 using Dendrite.Application.Vaults;
-using Dendrite.Domain.Vault;
+using Dendrite.Domain.ValueObjects;
 
 namespace Dendrite.Application.Services;
 

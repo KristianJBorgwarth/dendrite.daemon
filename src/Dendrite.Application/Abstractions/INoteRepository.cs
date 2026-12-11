@@ -1,4 +1,6 @@
-namespace Dendrite.Domain.Models;
+using Dendrite.Domain.Aggregates;
+
+namespace Dendrite.Application.Abstractions;
 
 public interface INoteRepository
 {

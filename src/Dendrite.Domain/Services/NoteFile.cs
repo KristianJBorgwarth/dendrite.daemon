@@ -1,6 +1,6 @@
-namespace Dendrite.Domain.FileHandling;
+namespace Dendrite.Domain.Services;
 
-public sealed record NoteFile
+public sealed class NoteFile
 {
     public string Path { get; }
     public string Title { get; }

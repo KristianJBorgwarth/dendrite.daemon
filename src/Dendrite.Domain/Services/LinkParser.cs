@@ -1,4 +1,6 @@
-namespace Dendrite.Domain.FileHandling;
+using Dendrite.Domain.Enums;
+
+namespace Dendrite.Domain.Services;
 
 public static class LinkParser
 {

@@ -1,6 +1,8 @@
-namespace Dendrite.Domain.Vault;
+using Dendrite.Domain.Abstractions;
 
-public sealed record DailyNotes
+namespace Dendrite.Domain.ValueObjects;
+
+public sealed class DailyNotes : ValueObject
 {
     public string Dir { get; }
     public string FilenameFormat { get; }
@@ -11,5 +13,12 @@ public sealed record DailyNotes
         Dir = dir;
         FilenameFormat = filenameFormat;
         TemplateName = templateName;
+    }
+
+    protected override IEnumerable<object?> GetEqualityComponents()
+    {
+        yield return Dir;
+        yield return FilenameFormat;
+        yield return TemplateName;
     }
 }

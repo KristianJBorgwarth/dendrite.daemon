@@ -1,6 +1,8 @@
-namespace Dendrite.Domain.FileHandling;
+using Dendrite.Domain.Enums;
 
-public readonly record struct ParsedLink
+namespace Dendrite.Domain.Services;
+
+public sealed class ParsedLink
 {
     public LinkKind Kind { get; }
     public string Target { get; }

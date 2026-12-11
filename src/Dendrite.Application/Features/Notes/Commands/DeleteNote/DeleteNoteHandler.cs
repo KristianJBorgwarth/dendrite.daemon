@@ -1,5 +1,4 @@
 using Dendrite.Application.Abstractions;
-using Dendrite.Domain.Models;
 using Mediator;
 
 namespace Dendrite.Application.Features.Notes.Commands.DeleteNote;

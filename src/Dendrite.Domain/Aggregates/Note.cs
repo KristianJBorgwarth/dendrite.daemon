@@ -1,11 +1,11 @@
-using Dendrite.Domain.FileHandling;
+using Dendrite.Domain.Abstractions;
+using Dendrite.Domain.Services;
+using Dendrite.Domain.ValueObjects;
 
-namespace Dendrite.Domain.Models;
+namespace Dendrite.Domain.Aggregates;
 
-public sealed class Note
+public sealed class Note : AggregateRoot
 {
-
-    public string Id { get; }
     public string Path { get; private set; }
     public string? Title { get; private set; }
     public string Slug { get; private set; }
@@ -29,14 +29,13 @@ public sealed class Note
         string updatedAt,
         List<string> tags,
         List<Link> links,
-        List<CustomFrontMatter> customFrontMatter)
+        List<CustomFrontMatter> customFrontMatter) : base(id)
     {
         if (string.IsNullOrWhiteSpace(path))
             throw new ArgumentException("a note needs a path", nameof(path));
         if (string.IsNullOrWhiteSpace(slug))
             throw new ArgumentException("a note needs a slug", nameof(slug));
 
-        Id = id;
         Path = path;
         Title = title;
         Slug = slug;

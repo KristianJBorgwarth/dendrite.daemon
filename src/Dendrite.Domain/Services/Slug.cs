@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Dendrite.Domain.FileHandling;
+namespace Dendrite.Domain.Services;
 
 public static class Slug
 {

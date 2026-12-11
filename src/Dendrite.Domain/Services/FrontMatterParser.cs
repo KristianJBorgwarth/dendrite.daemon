@@ -1,23 +1,10 @@
 using YamlDotNet.RepresentationModel;
 
-namespace Dendrite.Domain.FileHandling;
+namespace Dendrite.Domain.Services;
 
-public sealed record FrontMatter
+public static class FrontMatterParser
 {
-    public static readonly FrontMatter Empty = new("", [], []);
-
     private static readonly HashSet<string> KnownKeys = ["title", "tags", "created", "updated", "date"];
-
-    public string Title { get; }
-    public IReadOnlyList<string> Tags { get; }
-    public IReadOnlyList<KeyValuePair<string, string>> Custom { get; }
-
-    public FrontMatter(string title, IReadOnlyList<string> tags, IReadOnlyList<KeyValuePair<string, string>> custom)
-    {
-        Title = title;
-        Tags = tags;
-        Custom = custom;
-    }
 
     public static FrontMatter? Parse(string file)
     {
@@ -30,7 +17,7 @@ public sealed record FrontMatter
         var stream = new YamlStream();
         stream.Load(new StringReader(yaml));
         if (stream.Documents.Count == 0 || stream.Documents[0].RootNode is not YamlMappingNode root)
-            return Empty;
+            return FrontMatter.Empty;
 
         var title = "";
         var tags = new List<string>();

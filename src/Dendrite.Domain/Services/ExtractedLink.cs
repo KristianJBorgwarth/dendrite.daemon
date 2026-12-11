@@ -1,6 +1,6 @@
-namespace Dendrite.Domain.FileHandling;
+namespace Dendrite.Domain.Services;
 
-public sealed record ExtractedLink
+public sealed class ExtractedLink
 {
     public string Raw { get; }
     public string Display { get; }

@@ -2,7 +2,7 @@ using System.Text.Json;
 using Dendrite.Application.Abstractions;
 using Dendrite.Application.Features.Vault;
 using Dendrite.Application.Services;
-using Dendrite.Domain.Vault;
+using Dendrite.Domain.ValueObjects;
 
 namespace Dendrite.Infrastructure.FileSystem;
 
