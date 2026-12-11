@@ -1,12 +1,10 @@
 using Dendrite.Application.Abstractions;
 using Mediator;
 
-namespace Dendrite.Application.Features.Completion;
+namespace Dendrite.Application.Features.Completion.Queries.CompleteSlug;
 
 public sealed class CompleteSlugHandler(INoteQueries queries) : IQueryHandler<CompleteSlug, List<string>>
 {
-    private readonly INoteQueries _queries = queries;
-
-    public ValueTask<List<string>> Handle(CompleteSlug query, CancellationToken cancellationToken) =>
-        ValueTask.FromResult(_queries.SearchNotes(query.Query).Select(n => n.Slug).ToList());
+    public ValueTask<List<string>> Handle(CompleteSlug q, CancellationToken ct) =>
+        ValueTask.FromResult(queries.SearchNotes(q.Query).Select(n => n.Slug).ToList());
 }

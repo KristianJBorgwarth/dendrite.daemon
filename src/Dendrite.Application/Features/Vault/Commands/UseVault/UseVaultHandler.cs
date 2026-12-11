@@ -2,23 +2,14 @@ using Dendrite.Application.Abstractions;
 using Dendrite.Application.Vaults;
 using Mediator;
 
-namespace Dendrite.Application.Features.Vault;
+namespace Dendrite.Application.Features.Vault.Commands.UseVault;
 
-public sealed class UseVaultHandler : ICommandHandler<UseVault, Unit>
+public sealed class UseVaultHandler(VaultRegistry registry, IVaultCatalog catalog) : ICommandHandler<UseVault, Unit>
 {
-    private readonly VaultRegistry _registry;
-    private readonly IVaultCatalog _catalog;
-
-    public UseVaultHandler(VaultRegistry registry, IVaultCatalog catalog)
+    public ValueTask<Unit> Handle(UseVault cmd, CancellationToken ct)
     {
-        _registry = registry;
-        _catalog = catalog;
-    }
-
-    public ValueTask<Unit> Handle(UseVault command, CancellationToken cancellationToken)
-    {
-        _registry.Use(command.Vault);
-        _catalog.Save(_registry.ToState());
+        registry.Use(cmd.Vault);
+        catalog.Save(registry.ToState());
         return ValueTask.FromResult(Unit.Value);
     }
 }

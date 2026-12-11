@@ -1,7 +1,8 @@
 using Dendrite.Application.Vaults;
+using Dendrite.Application.Dtos;
 using Mediator;
 
-namespace Dendrite.Application.Features.Notes;
+namespace Dendrite.Application.Features.Notes.Queries.GetBacklinks;
 
 public sealed record GetBacklinks : IQuery<List<BacklinkDto>>, IVaultPathRequest
 {

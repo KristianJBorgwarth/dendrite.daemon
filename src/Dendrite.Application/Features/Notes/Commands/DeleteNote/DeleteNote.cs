@@ -1,7 +1,7 @@
 using Dendrite.Application.Vaults;
 using Mediator;
 
-namespace Dendrite.Application.Features.Notes;
+namespace Dendrite.Application.Features.Notes.Commands.DeleteNote;
 
 public sealed record DeleteNote : ICommand<Unit>, IVaultPathRequest
 {

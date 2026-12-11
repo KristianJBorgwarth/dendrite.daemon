@@ -1,3 +1,5 @@
+using Dendrite.Application.Dtos;
+
 namespace Dendrite.Application.Abstractions;
 
 public interface INoteQueries

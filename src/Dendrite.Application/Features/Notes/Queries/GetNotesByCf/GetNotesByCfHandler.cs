@@ -1,17 +1,11 @@
 using Dendrite.Application.Abstractions;
+using Dendrite.Application.Dtos;
 using Mediator;
 
-namespace Dendrite.Application.Features.Notes;
+namespace Dendrite.Application.Features.Notes.Queries.GetNotesByCf;
 
-public sealed class GetNotesByCfHandler : IQueryHandler<GetNotesByCf, List<NoteDto>>
+public sealed class GetNotesByCfHandler(INoteQueries queries) : IQueryHandler<GetNotesByCf, List<NoteDto>>
 {
-    private readonly INoteQueries _queries;
-
-    public GetNotesByCfHandler(INoteQueries queries)
-    {
-        _queries = queries;
-    }
-
-    public ValueTask<List<NoteDto>> Handle(GetNotesByCf query, CancellationToken cancellationToken) =>
-        ValueTask.FromResult(_queries.GetNotesByCustomFrontMatter(query.Key, query.Value));
+    public ValueTask<List<NoteDto>> Handle(GetNotesByCf q, CancellationToken ct) =>
+        ValueTask.FromResult(queries.GetNotesByCustomFrontMatter(q.Key, q.Value));
 }

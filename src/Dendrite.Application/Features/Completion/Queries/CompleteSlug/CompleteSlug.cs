@@ -1,7 +1,7 @@
 using Dendrite.Application.Vaults;
 using Mediator;
 
-namespace Dendrite.Application.Features.Completion;
+namespace Dendrite.Application.Features.Completion.Queries.CompleteSlug;
 
 public sealed record CompleteSlug : IQuery<List<string>>, IVaultRequest
 {

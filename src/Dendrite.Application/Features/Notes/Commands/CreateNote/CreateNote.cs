@@ -1,7 +1,7 @@
 using Dendrite.Application.Vaults;
 using Mediator;
 
-namespace Dendrite.Application.Features.Notes;
+namespace Dendrite.Application.Features.Notes.Commands.CreateNote;
 
 public sealed record CreateNote : ICommand<string>, IVaultRequest
 {

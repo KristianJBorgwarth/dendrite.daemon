@@ -1,4 +1,5 @@
 using Dendrite.Application.Features.Vault;
+using Dendrite.Application.Features.Vault.Commands.InitializeVault;
 using Dendrite.Daemon;
 using Dendrite.Infrastructure.Persistence;
 using Mediator;

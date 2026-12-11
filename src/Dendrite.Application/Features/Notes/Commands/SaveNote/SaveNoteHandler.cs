@@ -4,38 +4,29 @@ using Dendrite.Domain.FileHandling;
 using Dendrite.Domain.Models;
 using Mediator;
 
-namespace Dendrite.Application.Features.Notes;
+namespace Dendrite.Application.Features.Notes.Commands.SaveNote;
 
-public sealed class SaveNoteHandler : ICommandHandler<SaveNote, Unit>
+public sealed class SaveNoteHandler(
+    IUnitOfWork uow,
+    INoteRepository notes,
+    IVaultFiles files,
+    VaultContext vault) : ICommandHandler<SaveNote, Unit>
 {
-    private readonly IUnitOfWork _uow;
-    private readonly INoteRepository _notes;
-    private readonly IVaultFiles _files;
-    private readonly VaultContext _vault;
-
-    public SaveNoteHandler(IUnitOfWork uow, INoteRepository notes, IVaultFiles files, VaultContext vault)
+    public ValueTask<Unit> Handle(SaveNote cmd, CancellationToken ct)
     {
-        _uow = uow;
-        _notes = notes;
-        _files = files;
-        _vault = vault;
-    }
+        var file = NoteFileParser.Parse(vault.Config.VaultPath, cmd.Path, files.ReadText(cmd.Path));
 
-    public ValueTask<Unit> Handle(SaveNote command, CancellationToken cancellationToken)
-    {
-        var file = NoteFileParser.Parse(_vault.Config.VaultPath, command.Path, _files.ReadText(command.Path));
+        using var tx = uow.Begin();
 
-        using var tx = _uow.Begin();
-
-        var note = _notes.GetBySlug(file.Slug);
+        var note = notes.GetBySlug(file.Slug);
         if (note is null)
         {
-            _notes.Add(Note.Create(file));
+            notes.Add(Note.Create(file));
         }
         else
         {
             note.Reindex(file);
-            _notes.Save(note);
+            notes.Save(note);
         }
 
         tx.Commit();
