@@ -1,7 +1,8 @@
 using System.Text;
 using System.Text.RegularExpressions;
+using Dendrite.Domain.ValueObjects;
 
-namespace Dendrite.Domain.FileHandling;
+namespace Dendrite.Domain.Services;
 
 public static partial class NoteFileParser
 {
@@ -12,7 +13,7 @@ public static partial class NoteFileParser
     {
         var body = content.Trim();
 
-        var frontMatter = FrontMatter.Parse(body);
+        var frontMatter = FrontMatterParser.Parse(body);
         var title = frontMatter?.Title ?? System.IO.Path.GetFileNameWithoutExtension(path);
 
         return new NoteFile(

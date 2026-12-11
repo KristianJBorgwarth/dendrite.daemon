@@ -1,5 +1,6 @@
 using Dendrite.Application.Abstractions;
-using Dendrite.Domain.FileHandling;
+using Dendrite.Domain.Services;
+using Dendrite.Domain.ValueObjects;
 
 namespace Dendrite.Application.Services;
 
@@ -28,7 +29,7 @@ public sealed class TemplateRenderer
             .Replace("{{slug}}", slug)
             .Replace("{{file}}", filename);
 
-        var frontMatter = FrontMatter.Parse(content) ?? FrontMatter.Empty;
+        var frontMatter = FrontMatterParser.Parse(content) ?? FrontMatter.Empty;
         return new Template(content, title, slug, filename, frontMatter);
     }
 

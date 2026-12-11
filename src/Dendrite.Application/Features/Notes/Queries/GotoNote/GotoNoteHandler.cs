@@ -1,6 +1,7 @@
 using Dendrite.Application.Abstractions;
 using Dendrite.Application.Dtos;
-using Dendrite.Domain.FileHandling;
+using Dendrite.Domain.Enums;
+using Dendrite.Domain.Services;
 using Mediator;
 
 namespace Dendrite.Application.Features.Notes.Queries.GotoNote;
