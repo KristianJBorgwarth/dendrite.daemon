@@ -1,8 +1,6 @@
-using Dendrite.Domain.Abstractions;
+namespace Dendrite.Domain.Models;
 
-namespace Dendrite.Domain.ValueObjects;
-
-public sealed class DailyNotes : ValueObject
+public sealed class DailyNotes
 {
     public string Dir { get; }
     public string FilenameFormat { get; }
@@ -13,12 +11,5 @@ public sealed class DailyNotes : ValueObject
         Dir = dir;
         FilenameFormat = filenameFormat;
         TemplateName = templateName;
-    }
-
-    protected override IEnumerable<object?> GetEqualityComponents()
-    {
-        yield return Dir;
-        yield return FilenameFormat;
-        yield return TemplateName;
     }
 }

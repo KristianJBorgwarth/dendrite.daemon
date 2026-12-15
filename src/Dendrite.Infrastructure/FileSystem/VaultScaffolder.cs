@@ -1,5 +1,5 @@
 using Dendrite.Application.Abstractions;
-using Dendrite.Domain.ValueObjects;
+using Dendrite.Domain.Models;
 
 namespace Dendrite.Infrastructure.FileSystem;
 

@@ -1,4 +1,4 @@
-using Dendrite.Domain.ValueObjects;
+using Dendrite.Domain.Models;
 
 namespace Dendrite.Application.Vaults;
 

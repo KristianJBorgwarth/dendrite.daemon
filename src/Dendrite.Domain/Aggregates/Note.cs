@@ -86,7 +86,7 @@ public sealed class Note : AggregateRoot
 
         _customFrontMatter.Clear();
         _customFrontMatter.AddRange(
-            file.FrontMatter.Custom.Select(e => new CustomFrontMatter(e.Key, e.Value)).Distinct());
+            file.FrontMatter.Custom.Distinct().Select(e => new CustomFrontMatter(e.Key, e.Value)));
 
         _links.Clear();
         _links.AddRange(file.Links.Select(l => Link.Create(l.TargetSlug, l.Raw, l.Display, l.Line, l.Col)));
