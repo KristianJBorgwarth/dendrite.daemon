@@ -1,12 +1,12 @@
-namespace Dendrite.Domain.Models;
+namespace Dendrite.Domain.ValueObjects;
 
-public sealed class DailyNotes
+public sealed class DailyNoteSettings
 {
     public string Dir { get; }
     public string FilenameFormat { get; }
     public string TemplateName { get; }
 
-    public DailyNotes(string dir, string filenameFormat, string templateName)
+    public DailyNoteSettings(string dir, string filenameFormat, string templateName)
     {
         Dir = dir;
         FilenameFormat = filenameFormat;

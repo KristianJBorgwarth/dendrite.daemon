@@ -1,7 +1,8 @@
 using Dendrite.Application.Abstractions;
 using Dendrite.Application.Features.Vault;
 using Dendrite.Application.Vaults;
-using Dendrite.Domain.Models;
+using Dendrite.Domain.Aggregates;
+using Dendrite.Domain.ValueObjects;
 
 namespace Dendrite.Application.Services;
 
@@ -47,7 +48,7 @@ public sealed class VaultInitializer
             c.TemplatesDir,
             c.ExcludeIndexFiles ?? [],
             c.OverrideDefaultIgnores,
-            new DailyNotes(daily.Dir, daily.FilenameFormat, daily.TemplateName));
+            new DailyNoteSettings(daily.Dir, daily.FilenameFormat, daily.TemplateName));
     }
 
     public void Initialize(VaultConfig config, bool activate = false)

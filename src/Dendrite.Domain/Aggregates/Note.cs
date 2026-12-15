@@ -4,7 +4,7 @@ using Dendrite.Domain.ValueObjects;
 
 namespace Dendrite.Domain.Aggregates;
 
-public sealed class Note : AggregateRoot
+public sealed class Note : Entity
 {
     public string Path { get; private set; }
     public string? Title { get; private set; }

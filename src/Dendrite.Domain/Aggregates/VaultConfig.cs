@@ -1,4 +1,6 @@
-namespace Dendrite.Domain.Models;
+using Dendrite.Domain.ValueObjects;
+
+namespace Dendrite.Domain.Aggregates;
 
 #pragma warning disable IDE0290 // Use primary constructor
 public sealed class VaultConfig
@@ -10,7 +12,7 @@ public sealed class VaultConfig
     public string TemplatesDir { get; }
     public IReadOnlyList<string> ExcludeIndexFiles { get; }
     public bool OverrideDefaultIgnores { get; }
-    public DailyNotes DailyNotes { get; }
+    public DailyNoteSettings DailyNotes { get; }
 
     public VaultConfig(
         string vaultName,
@@ -18,7 +20,7 @@ public sealed class VaultConfig
         string templatesDir,
         IReadOnlyList<string> excludeIndexFiles,
         bool overrideDefaultIgnores,
-        DailyNotes dailyNotes)
+        DailyNoteSettings dailyNotes)
     {
         VaultName = vaultName;
         VaultPath = vaultPath;
