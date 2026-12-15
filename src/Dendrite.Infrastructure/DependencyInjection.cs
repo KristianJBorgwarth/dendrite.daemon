@@ -1,5 +1,4 @@
 using Dendrite.Application.Abstractions;
-using Dendrite.Domain.Models;
 using Dendrite.Infrastructure.FileSystem;
 using Dendrite.Infrastructure.Persistence;
 using Dendrite.Infrastructure.Persistence.Queries;

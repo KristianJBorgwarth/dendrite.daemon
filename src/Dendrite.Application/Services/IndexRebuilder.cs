@@ -1,7 +1,7 @@
 using Dendrite.Application.Abstractions;
 using Dendrite.Application.Vaults;
-using Dendrite.Domain.FileHandling;
-using Dendrite.Domain.Models;
+using Dendrite.Domain.Aggregates;
+using Dendrite.Domain.Services;
 
 namespace Dendrite.Application.Services;
 

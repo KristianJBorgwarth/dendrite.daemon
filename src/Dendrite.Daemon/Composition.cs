@@ -2,7 +2,6 @@ using Dendrite.Application;
 using Dendrite.Application.Abstractions;
 using Dendrite.Daemon.Rpc;
 using Dendrite.Infrastructure;
-using Mediator;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Dendrite.Daemon;

@@ -1,5 +1,5 @@
 using Dendrite.Application.Abstractions;
-using Dendrite.Domain.Vault;
+using Dendrite.Domain.Aggregates;
 
 namespace Dendrite.Infrastructure.FileSystem;
 

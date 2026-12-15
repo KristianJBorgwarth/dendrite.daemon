@@ -1,4 +1,4 @@
-namespace Dendrite.Domain.Models;
+namespace Dendrite.Domain.ValueObjects;
 
 public sealed class Link
 {

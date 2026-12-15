@@ -1,6 +1,10 @@
-namespace Dendrite.Domain.FileHandling;
+using Dendrite.Domain.Enums;
 
-public readonly record struct ParsedLink
+namespace Dendrite.Domain.Models;
+
+#pragma warning disable IDE0290 // Use primary constructor
+
+public sealed class ParsedLink
 {
     public LinkKind Kind { get; }
     public string Target { get; }

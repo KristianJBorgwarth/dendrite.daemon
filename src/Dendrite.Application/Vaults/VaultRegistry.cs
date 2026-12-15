@@ -1,4 +1,4 @@
-using Dendrite.Domain.Vault;
+using Dendrite.Domain.Aggregates;
 
 namespace Dendrite.Application.Vaults;
 

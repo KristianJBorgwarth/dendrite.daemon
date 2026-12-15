@@ -1,5 +1,7 @@
 using Dapper;
-using Dendrite.Domain.Models;
+using Dendrite.Application.Abstractions;
+using Dendrite.Domain.Aggregates;
+using Dendrite.Domain.ValueObjects;
 using Dendrite.Infrastructure.Persistence.Rows;
 
 namespace Dendrite.Infrastructure.Persistence.Repositories;

@@ -1,6 +1,6 @@
-namespace Dendrite.Domain.Models;
+namespace Dendrite.Domain.ValueObjects;
 
-public sealed record CustomFrontMatter
+public sealed class CustomFrontMatter
 {
     public string Key { get; }
     public string Value { get; }

@@ -1,6 +1,7 @@
 using AwesomeAssertions;
-using Dendrite.Domain.FileHandling;
+using Dendrite.Domain.Aggregates;
 using Dendrite.Domain.Models;
+using Dendrite.Domain.Services;
 
 namespace Dendrite.Test.Unit;
 

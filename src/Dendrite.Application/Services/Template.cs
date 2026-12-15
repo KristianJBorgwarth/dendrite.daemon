@@ -1,4 +1,4 @@
-using Dendrite.Domain.FileHandling;
+using Dendrite.Domain.Models;
 
 namespace Dendrite.Application.Services;
 

@@ -1,4 +1,4 @@
-namespace Dendrite.Domain.FileHandling;
+namespace Dendrite.Domain.Enums;
 
 public enum LinkKind
 {
