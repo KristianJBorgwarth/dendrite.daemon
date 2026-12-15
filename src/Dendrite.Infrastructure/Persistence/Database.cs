@@ -4,15 +4,10 @@ using Microsoft.Data.Sqlite;
 
 namespace Dendrite.Infrastructure.Persistence;
 
-public sealed class Database : IIndexDatabase, IDisposable
+public sealed class Database(VaultContext context) : IIndexDatabase, IDisposable
 {
-    private readonly VaultContext _context;
+    private readonly VaultContext _context = context;
     private readonly Dictionary<string, VaultIndex> _indexes = new(StringComparer.Ordinal);
-
-    public Database(VaultContext context)
-    {
-        _context = context;
-    }
 
     public SqliteTransaction? Transaction => Current.Transaction;
 

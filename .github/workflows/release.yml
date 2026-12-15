@@ -28,22 +28,12 @@ jobs:
         run: |
           dotnet publish src/Dendrite.Daemon -c Release -r ${{ matrix.rid }} \
             -p:Version=${GITHUB_REF_NAME#v} -o out
-
-      # The AOT binary loads the native SQLite library from its own folder,
-      # so both files ship together.
-      - name: Package
-        run: |
-          ASSET=dendrite-${{ matrix.os }}-${{ matrix.arch }}
-          mkdir "$ASSET"
-          cp out/dendrite "$ASSET"/
-          cp out/libe_sqlite3.* "$ASSET"/
-          ls "$ASSET"
-          tar -czf "$ASSET.tar.gz" -C "$ASSET" .
+          mv out/dendrite dendrite-${{ matrix.os }}-${{ matrix.arch }}
 
       - uses: actions/upload-artifact@v4
         with:
           name: dendrite-${{ matrix.os }}-${{ matrix.arch }}
-          path: dendrite-${{ matrix.os }}-${{ matrix.arch }}.tar.gz
+          path: dendrite-${{ matrix.os }}-${{ matrix.arch }}
 
   release:
     needs: build
@@ -59,5 +49,5 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          files: dendrite-*.tar.gz
+          files: dendrite-*
           generate_release_notes: true

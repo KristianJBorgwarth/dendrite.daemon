@@ -31,4 +31,6 @@
     <InternalsVisibleTo Include="Dendrite.Test.Integration" />
   </ItemGroup>
 
+  <Import Project="StaticSqlite.targets" />
+
 </Project>

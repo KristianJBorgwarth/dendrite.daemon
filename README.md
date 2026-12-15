@@ -15,9 +15,6 @@ curl -fsSL https://raw.githubusercontent.com/KristianJBorgwarth/dendrite.daemon/
 | Linux (x64, arm64) | `~/.local/bin/dendrite` |
 | macOS (x64, arm64) | `/usr/local/bin/dendrite` |
 
-The daemon's native SQLite library (`libe_sqlite3.so`, or `libe_sqlite3.dylib` on macOS) is
-installed next to it and must stay in the same folder.
-
 Re-run the command to update. Check the installed version with `dendrite --version`.
 
 ### Build from source
@@ -28,8 +25,6 @@ Requires the .NET 10 SDK.
 dotnet publish src/Dendrite.Daemon -c Release -r linux-x64 -o out   # or linux-arm64, osx-x64, osx-arm64
 ./out/dendrite --version
 ```
-
-Copy both `out/dendrite` and `out/libe_sqlite3.*` to the install folder.
 
 Run the tests:
 

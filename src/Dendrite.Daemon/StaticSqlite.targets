@@ -1,0 +1,71 @@
+<Project>
+  <PropertyGroup>
+    <SqliteVersion>3550000</SqliteVersion>
+    <SqliteReleaseYear>2026</SqliteReleaseYear>
+    <SqliteSha256>c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782</SqliteSha256>
+    <SqliteUrl>https://www.sqlite.org/$(SqliteReleaseYear)/sqlite-amalgamation-$(SqliteVersion).zip</SqliteUrl>
+
+    <SqliteWorkDir>$(MSBuildProjectDirectory)/$(BaseIntermediateOutputPath)sqlite/</SqliteWorkDir>
+    <SqliteZip>$(SqliteWorkDir)sqlite-amalgamation-$(SqliteVersion).zip</SqliteZip>
+    <SqliteSourceDir>$(SqliteWorkDir)sqlite-amalgamation-$(SqliteVersion)/</SqliteSourceDir>
+    <SqliteLibDir>$(SqliteWorkDir)$(SqliteVersion)-$(RuntimeIdentifier)/</SqliteLibDir>
+    <SqliteStaticLib>$(SqliteLibDir)libe_sqlite3.a</SqliteStaticLib>
+
+    <SqliteDefines>
+      -DSQLITE_DEFAULT_FOREIGN_KEYS=1
+      -DSQLITE_DEFAULT_RECURSIVE_TRIGGERS=1
+      -DSQLITE_DEFAULT_AUTOVACUUM=0
+      -DSQLITE_DQS=0
+      -DSQLITE_ENABLE_COLUMN_METADATA
+      -DSQLITE_ENABLE_FTS3
+      -DSQLITE_ENABLE_FTS3_PARENTHESIS
+      -DSQLITE_ENABLE_FTS4
+      -DSQLITE_ENABLE_FTS5
+      -DSQLITE_ENABLE_GEOPOLY
+      -DSQLITE_ENABLE_MATH_FUNCTIONS
+      -DSQLITE_ENABLE_PREUPDATE_HOOK
+      -DSQLITE_ENABLE_RTREE
+      -DSQLITE_ENABLE_SESSION
+      -DSQLITE_ENABLE_SNAPSHOT
+      -DSQLITE_LIKE_DOESNT_MATCH_BLOBS
+      -DSQLITE_DIRECT_OVERFLOW_READ
+      -DSQLITE_TEMP_STORE=1
+      -DSQLITE_THREADSAFE=1
+      -DSQLITE_SYSTEM_MALLOC
+      -DSQLITE_MALLOC_SOFT_LIMIT=1024
+      -DSQLITE_MAX_MMAP_SIZE=0x7fff0000
+    </SqliteDefines>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">
+    <DirectPInvoke Include="e_sqlite3" />
+    <NativeLibrary Include="$(SqliteStaticLib)" />
+  </ItemGroup>
+
+  <Target Name="BuildStaticSqlite"
+          BeforeTargets="LinkNative"
+          Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''"
+          Inputs="$(MSBuildThisFileFullPath)"
+          Outputs="$(SqliteStaticLib)">
+    <DownloadFile Condition="!Exists('$(SqliteZip)')"
+                  SourceUrl="$(SqliteUrl)"
+                  DestinationFolder="$(SqliteWorkDir)" />
+    <VerifyFileHash File="$(SqliteZip)" Hash="$(SqliteSha256)" Algorithm="SHA256" />
+    <Unzip Condition="!Exists('$(SqliteSourceDir)sqlite3.c')"
+           SourceFiles="$(SqliteZip)"
+           DestinationFolder="$(SqliteWorkDir)" />
+
+    <MakeDir Directories="$(SqliteLibDir)" />
+    <Exec Command="clang -c -O2 -fPIC $(SqliteDefines.Replace('%0A', ' ').Replace('%0D', ' ')) -o &quot;$(SqliteLibDir)sqlite3.o&quot; &quot;$(SqliteSourceDir)sqlite3.c&quot;" />
+    <Delete Files="$(SqliteStaticLib)" />
+    <Exec Command="ar rcs &quot;$(SqliteStaticLib)&quot; &quot;$(SqliteLibDir)sqlite3.o&quot;" />
+  </Target>
+
+  <Target Name="DropSharedSqlite"
+          AfterTargets="ComputeResolvedFilesToPublishList"
+          Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)' == 'libe_sqlite3'" />
+    </ItemGroup>
+  </Target>
+</Project>
