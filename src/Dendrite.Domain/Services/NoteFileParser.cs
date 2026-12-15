@@ -14,7 +14,7 @@ public static partial class NoteFileParser
         var body = content.Trim();
 
         var frontMatter = FrontMatterParser.Parse(body);
-        var title = frontMatter?.Title ?? System.IO.Path.GetFileNameWithoutExtension(path);
+        var title = frontMatter?.Title ?? Path.GetFileNameWithoutExtension(path);
 
         return new NoteFile(
             path,

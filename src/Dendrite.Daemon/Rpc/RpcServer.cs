@@ -5,7 +5,7 @@ using Mediator;
 
 namespace Dendrite.Daemon.Rpc;
 
-public sealed class RpcServer
+public sealed class RpcServer(VaultDispatcher sender)
 {
     private const int ParseError = -32700;
     private const int InvalidParams = -32602;
@@ -15,12 +15,7 @@ public sealed class RpcServer
     private delegate Task<string> MethodHandler(JsonElement? parameters, CancellationToken ct);
 
     private readonly Dictionary<string, MethodHandler> _methods = [];
-    private readonly VaultDispatcher _sender;
-
-    public RpcServer(VaultDispatcher sender)
-    {
-        _sender = sender;
-    }
+    private readonly VaultDispatcher _sender = sender;
 
     public RpcServer Query<TRequest, TResponse>(
         string method,
