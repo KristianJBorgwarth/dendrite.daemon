@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-REPO="KristianJBorgwarth/dendrite_v2"
+REPO="KristianJBorgwarth/dendrite.daemon"
 BINARY="dendrite"
 
 OS="$(uname -s)"
