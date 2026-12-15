@@ -2,7 +2,7 @@ using Dendrite.Application.Abstractions;
 using Dendrite.Application.Services;
 using Dendrite.Application.Vaults;
 using Dendrite.Domain.Aggregates;
-using Dendrite.Domain.Services;
+using Dendrite.Domain.Models;
 using Mediator;
 
 namespace Dendrite.Application.Features.Notes.Commands.CreateNote;

@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using Dendrite.Domain.ValueObjects;
+using Dendrite.Domain.Models;
 
 namespace Dendrite.Domain.Services;
 

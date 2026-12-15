@@ -1,4 +1,4 @@
-namespace Dendrite.Domain.Services;
+namespace Dendrite.Domain.Models;
 
 public sealed class ExtractedLink
 {

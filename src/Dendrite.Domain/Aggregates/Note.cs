@@ -1,5 +1,5 @@
 using Dendrite.Domain.Abstractions;
-using Dendrite.Domain.Services;
+using Dendrite.Domain.Models;
 using Dendrite.Domain.ValueObjects;
 
 namespace Dendrite.Domain.Aggregates;

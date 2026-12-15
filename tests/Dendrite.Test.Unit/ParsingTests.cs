@@ -1,7 +1,7 @@
 using AwesomeAssertions;
 using Dendrite.Domain.Enums;
+using Dendrite.Domain.Models;
 using Dendrite.Domain.Services;
-using Dendrite.Domain.ValueObjects;
 
 namespace Dendrite.Test.Unit;
 

@@ -1,4 +1,5 @@
 using Dendrite.Domain.Enums;
+using Dendrite.Domain.Models;
 
 namespace Dendrite.Domain.Services;
 
