@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-REPO="KristianJBorgwarth/dendrite_v2"
+REPO="KristianJBorgwarth/dendrite.daemon"
 BINARY="dendrite"
 
 OS="$(uname -s)"
@@ -41,14 +41,25 @@ if [ -z "$TAG" ]; then
   exit 1
 fi
 
-ASSET="${BINARY}-${GOOS}-${GOARCH}"
+ASSET="${BINARY}-${GOOS}-${GOARCH}.tar.gz"
 URL="https://github.com/$REPO/releases/download/$TAG/$ASSET"
 
 echo "Downloading $ASSET ($TAG)..."
-TMP="$(mktemp)"
-curl -fsSL "$URL" -o "$TMP"
-chmod +x "$TMP"
-mv "$TMP" "$INSTALL_DIR/$BINARY"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+curl -fsSL "$URL" -o "$TMP/$ASSET"
+mkdir "$TMP/pkg"
+tar -xzf "$TMP/$ASSET" -C "$TMP/pkg"
+
+# The daemon loads the native SQLite library from its own folder.
+for FILE in "$TMP"/pkg/*; do
+  NAME="$(basename "$FILE")"
+  case "$NAME" in
+    "$BINARY") chmod 755 "$FILE" ;;
+    *)         chmod 644 "$FILE" ;;
+  esac
+  mv "$FILE" "$INSTALL_DIR/$NAME"
+done
 
 echo ""
 echo "dendrite $TAG installed to $INSTALL_DIR/$BINARY"
